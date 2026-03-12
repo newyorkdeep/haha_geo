@@ -1,7 +1,10 @@
 import express, { type Request, type Response } from 'express';
 import axios from 'axios';
+import dotenv from 'dotenv';
 
-require('dotenv').config();
+dotenv.config();
+// now the process can see the variables in .env
+// console.log(process.env.DB_HOST);
 
 const app = express();
 const PORT = 3000;
