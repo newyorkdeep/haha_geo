@@ -1,10 +1,6 @@
+import 'dotenv/config'
 import express, { type Request, type Response } from 'express';
 import axios from 'axios';
-import dotenv from 'dotenv';
-
-dotenv.config();
-// now the process can see the variables in .env
-// console.log(process.env.DB_HOST);
 
 const app = express();
 const PORT = 3000;
@@ -22,7 +18,7 @@ app.get('/comedy/upcoming', async (req: Request, res: Response) => {
   const apiKey = process.env.API_KEY;
 
   if (!apiKey) {
-    res.status(500).json({ error: 'API_KEY not configured' });
+    res.status(500).json({ error: `API_KEY not configured.` });
     return;
   }
 
@@ -53,9 +49,13 @@ app.get('/comedy/upcoming', async (req: Request, res: Response) => {
       total_found: simplifiedShows.length,
       shows: simplifiedShows
     });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Failed to fetch comedy shows' });
+  } catch (error: any) {
+    console.error(error.response?.data || error.message);
+    console.error(`Current api key: ${apiKey}`);
+    res.status(500).json({ 
+      error: 'Failed to fetch comedy shows',
+      details: error.response?.data || error.message 
+    });
   }
 });
 
