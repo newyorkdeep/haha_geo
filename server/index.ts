@@ -6,6 +6,10 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json());
+app.set('json spaces', 2);
+
+const cors = require('cors');
+app.use(cors()); 
 
 app.get('/', async (req: Request, res: Response) => {
   res.send('Welcome to the Comedy Stand-up API!');
@@ -40,6 +44,7 @@ app.get('/comedy/upcoming', async (req: Request, res: Response) => {
       id: event.id,
       name: event.name,
       date: event.dates?.start?.localDate,
+      time: event.dates?.start?.localTime || event.dates?.start?.dateTime?.split('T')[1]?.substring(0, 5) || 'TBA',
       venue: event._embedded?.venues?.[0]?.name || 'TBA',
       url: event.url
     }));
